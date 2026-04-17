@@ -1,0 +1,1544 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Clínica Saúde Integral — Cuidado com quem você é</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #F8F9FB;
+    --white: #FFFFFF;
+    --navy: #1B2B4B;
+    --teal: #2A7F6F;
+    --teal-light: #E6F5F1;
+    --teal-mid: #4AA898;
+    --blue-soft: #EBF1FB;
+    --sage: #7BAF9A;
+    --text: #1B2B4B;
+    --muted: #6B7A99;
+    --border: rgba(27,43,75,0.1);
+    --radius: 16px;
+    --radius-sm: 10px;
+    --shadow: 0 4px 32px rgba(27,43,75,0.08);
+    --shadow-hover: 0 8px 40px rgba(27,43,75,0.14);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ===== HEADER ===== */
+  header {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: rgba(248,249,251,0.92);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 5vw;
+  }
+
+  .header-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 72px;
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+  }
+
+  .logo-mark {
+    width: 38px; height: 38px;
+    background: var(--teal);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .logo-mark svg { width: 20px; height: 20px; fill: white; }
+
+  .logo-text {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.2rem;
+    color: var(--navy);
+    line-height: 1.2;
+  }
+
+  .logo-text span { display: block; font-size: 0.65rem; font-family: 'DM Sans', sans-serif; color: var(--muted); font-weight: 400; letter-spacing: 0.05em; }
+
+  nav { display: flex; align-items: center; gap: 2rem; }
+
+  nav a {
+    font-size: 0.9rem;
+    color: var(--muted);
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.2s;
+  }
+
+  nav a:hover { color: var(--navy); }
+
+  .btn-nav {
+    background: var(--teal);
+    color: white !important;
+    padding: 10px 20px;
+    border-radius: var(--radius-sm);
+    font-size: 0.88rem !important;
+    font-weight: 600 !important;
+    transition: background 0.2s, transform 0.2s !important;
+  }
+
+  .btn-nav:hover { background: #1F6558 !important; transform: translateY(-1px); }
+
+  .menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 6px;
+  }
+
+  /* ===== HERO ===== */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 4rem;
+    padding: 120px 5vw 80px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--teal-light);
+    color: var(--teal);
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    padding: 8px 16px;
+    border-radius: 999px;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-badge::before {
+    content: '';
+    width: 6px; height: 6px;
+    background: var(--teal);
+    border-radius: 50%;
+  }
+
+  .hero h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2.4rem, 4vw, 3.4rem);
+    line-height: 1.15;
+    color: var(--navy);
+    margin-bottom: 1.2rem;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--teal);
+  }
+
+  .hero-sub {
+    font-size: 1.05rem;
+    color: var(--muted);
+    max-width: 460px;
+    margin-bottom: 2rem;
+    line-height: 1.7;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 2.5rem;
+  }
+
+  .btn-primary {
+    background: var(--navy);
+    color: white;
+    padding: 14px 28px;
+    border-radius: var(--radius-sm);
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .btn-primary:hover { background: #0f1d35; transform: translateY(-2px); }
+
+  .btn-whatsapp {
+    background: #25D366;
+    color: white;
+    padding: 14px 28px;
+    border-radius: var(--radius-sm);
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .btn-whatsapp:hover { background: #1da851; transform: translateY(-2px); }
+
+  .hero-trust {
+    display: flex;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+  }
+
+  .trust-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.85rem;
+    color: var(--muted);
+    font-weight: 500;
+  }
+
+  .trust-icon {
+    width: 28px; height: 28px;
+    background: var(--teal-light);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .trust-icon svg { width: 14px; height: 14px; stroke: var(--teal); fill: none; stroke-width: 2; }
+
+  .hero-visual {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .hero-img-frame {
+    width: 100%;
+    max-width: 480px;
+    aspect-ratio: 4/5;
+    border-radius: 24px;
+    background: linear-gradient(135deg, #D9EDE9 0%, #BFD8E0 100%);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-img-inner {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+  }
+
+  .hero-doctor-placeholder {
+    width: 85%;
+    height: 90%;
+    background: linear-gradient(180deg, rgba(42,127,111,0.15) 0%, rgba(27,43,75,0.25) 100%);
+    border-radius: 20px 20px 0 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .hero-doctor-icon {
+    width: 80px; height: 80px;
+    background: rgba(255,255,255,0.7);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .hero-doctor-icon svg { width: 40px; height: 40px; stroke: var(--teal); fill: none; stroke-width: 1.5; }
+
+  .hero-overlay-card {
+    position: absolute;
+    bottom: 24px;
+    left: -24px;
+    background: white;
+    border-radius: var(--radius);
+    padding: 14px 18px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+  }
+
+  .hero-overlay-card .label { font-size: 0.75rem; color: var(--muted); margin-bottom: 2px; }
+  .hero-overlay-card .value { font-size: 1.3rem; font-weight: 700; color: var(--navy); }
+  .hero-overlay-card .desc { font-size: 0.78rem; color: var(--muted); }
+
+  .hero-overlay-rating {
+    position: absolute;
+    top: 24px;
+    right: -24px;
+    background: white;
+    border-radius: var(--radius);
+    padding: 14px 18px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+    text-align: center;
+  }
+
+  .stars { color: #F5A623; font-size: 1rem; letter-spacing: 2px; }
+  .hero-overlay-rating .value { font-size: 1.4rem; font-weight: 700; color: var(--navy); display: block; }
+  .hero-overlay-rating .desc { font-size: 0.75rem; color: var(--muted); }
+
+  /* ===== SECTIONS ===== */
+  section { padding: 80px 5vw; }
+
+  .section-inner { max-width: 1200px; margin: 0 auto; }
+
+  .section-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--teal-light);
+    color: var(--teal);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 6px 14px;
+    border-radius: 999px;
+    margin-bottom: 1rem;
+  }
+
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(1.8rem, 3vw, 2.6rem);
+    color: var(--navy);
+    line-height: 1.2;
+    margin-bottom: 0.8rem;
+  }
+
+  .section-sub {
+    font-size: 1rem;
+    color: var(--muted);
+    max-width: 560px;
+    line-height: 1.7;
+  }
+
+  /* ===== ABOUT ===== */
+  #sobre { background: var(--white); }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 4rem;
+    align-items: center;
+  }
+
+  .about-img-frame {
+    aspect-ratio: 3/4;
+    border-radius: 24px;
+    background: linear-gradient(135deg, var(--teal-light) 0%, #D4E8F0 100%);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .about-img-inner {
+    width: 70%;
+    height: 70%;
+    background: rgba(42,127,111,0.15);
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .about-img-inner svg { width: 50px; height: 50px; stroke: var(--teal); fill: none; stroke-width: 1.5; }
+  .about-img-inner span { font-size: 0.8rem; color: var(--teal); font-weight: 500; }
+
+  .about-cert {
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+    right: 20px;
+    background: white;
+    border-radius: 12px;
+    padding: 12px 16px;
+    box-shadow: var(--shadow);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .cert-icon {
+    width: 36px; height: 36px;
+    background: var(--teal-light);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .cert-icon svg { width: 18px; height: 18px; stroke: var(--teal); fill: none; stroke-width: 2; }
+  .cert-name { font-size: 0.85rem; font-weight: 600; color: var(--navy); }
+  .cert-id { font-size: 0.75rem; color: var(--muted); }
+
+  .about-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin: 2rem 0;
+  }
+
+  .stat-box {
+    background: var(--bg);
+    border-radius: var(--radius-sm);
+    padding: 16px;
+    text-align: center;
+  }
+
+  .stat-box .num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 2rem;
+    color: var(--navy);
+    line-height: 1;
+  }
+
+  .stat-box .lbl { font-size: 0.8rem; color: var(--muted); margin-top: 4px; }
+
+  .about-philosophy {
+    background: var(--teal-light);
+    border-left: 3px solid var(--teal);
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    padding: 16px 20px;
+    font-style: italic;
+    color: var(--teal);
+    font-size: 0.95rem;
+    margin-top: 1.5rem;
+    line-height: 1.6;
+  }
+
+  /* ===== SERVICES ===== */
+  #servicos { background: var(--bg); }
+
+  .services-header { margin-bottom: 3rem; }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+
+  .service-card {
+    background: white;
+    border-radius: var(--radius);
+    padding: 28px 24px;
+    border: 1px solid var(--border);
+    transition: transform 0.25s, box-shadow 0.25s;
+    cursor: default;
+  }
+
+  .service-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-hover);
+  }
+
+  .service-icon {
+    width: 52px; height: 52px;
+    background: var(--teal-light);
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.2rem;
+  }
+
+  .service-icon svg { width: 26px; height: 26px; stroke: var(--teal); fill: none; stroke-width: 1.8; }
+
+  .service-card h3 { font-size: 1rem; font-weight: 600; color: var(--navy); margin-bottom: 8px; }
+  .service-card p { font-size: 0.88rem; color: var(--muted); line-height: 1.6; }
+
+  .service-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 0.82rem;
+    color: var(--teal);
+    font-weight: 600;
+    margin-top: 12px;
+    text-decoration: none;
+    transition: gap 0.2s;
+  }
+
+  .service-link:hover { gap: 8px; }
+
+  /* ===== DIFERENCIAIS ===== */
+  #diferenciais { background: var(--navy); }
+
+  #diferenciais .section-label { background: rgba(255,255,255,0.1); color: var(--teal-mid); }
+  #diferenciais .section-title { color: white; }
+  #diferenciais .section-sub { color: rgba(255,255,255,0.55); }
+
+  .diff-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+
+  .diff-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: var(--radius);
+    padding: 28px 20px;
+    text-align: center;
+    transition: background 0.25s;
+  }
+
+  .diff-card:hover { background: rgba(255,255,255,0.08); }
+
+  .diff-icon {
+    width: 56px; height: 56px;
+    background: rgba(42,127,111,0.3);
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1rem;
+  }
+
+  .diff-icon svg { width: 28px; height: 28px; stroke: var(--teal-mid); fill: none; stroke-width: 1.8; }
+  .diff-card h3 { font-size: 0.95rem; font-weight: 600; color: white; margin-bottom: 8px; }
+  .diff-card p { font-size: 0.83rem; color: rgba(255,255,255,0.5); line-height: 1.5; }
+
+  /* ===== PROCESSO ===== */
+  #processo { background: var(--white); }
+
+  .process-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    margin-top: 3rem;
+    position: relative;
+  }
+
+  .process-grid::before {
+    content: '';
+    position: absolute;
+    top: 36px;
+    left: calc(12.5% + 36px);
+    right: calc(12.5% + 36px);
+    height: 1px;
+    background: var(--border);
+    z-index: 0;
+  }
+
+  .process-step {
+    text-align: center;
+    padding: 0 16px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .step-num {
+    width: 72px; height: 72px;
+    background: var(--teal-light);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.2rem;
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.5rem;
+    color: var(--teal);
+    position: relative;
+    z-index: 1;
+    border: 3px solid white;
+  }
+
+  .process-step h3 { font-size: 0.95rem; font-weight: 600; color: var(--navy); margin-bottom: 8px; }
+  .process-step p { font-size: 0.83rem; color: var(--muted); line-height: 1.5; }
+
+  /* ===== DEPOIMENTOS ===== */
+  #depoimentos { background: var(--bg); }
+
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+
+  .testimonial-card {
+    background: white;
+    border-radius: var(--radius);
+    padding: 28px 24px;
+    border: 1px solid var(--border);
+    position: relative;
+  }
+
+  .testimonial-card::before {
+    content: '"';
+    font-family: 'DM Serif Display', serif;
+    font-size: 5rem;
+    color: var(--teal-light);
+    position: absolute;
+    top: 8px;
+    right: 20px;
+    line-height: 1;
+  }
+
+  .stars-row { color: #F5A623; font-size: 0.9rem; margin-bottom: 12px; }
+
+  .testimonial-text {
+    font-size: 0.92rem;
+    color: var(--text);
+    line-height: 1.7;
+    margin-bottom: 1.2rem;
+    font-style: italic;
+  }
+
+  .testimonial-author {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .author-avatar {
+    width: 38px; height: 38px;
+    border-radius: 50%;
+    background: var(--teal-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--teal);
+    flex-shrink: 0;
+  }
+
+  .author-name { font-size: 0.88rem; font-weight: 600; color: var(--navy); }
+  .author-role { font-size: 0.78rem; color: var(--muted); }
+
+  /* ===== GALERIA ===== */
+  #estrutura { background: var(--white); }
+
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(2, 200px);
+    gap: 1rem;
+    margin-top: 3rem;
+  }
+
+  .gallery-item {
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    background: var(--teal-light);
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 8px;
+    color: var(--teal);
+    font-size: 0.8rem;
+    font-weight: 500;
+    transition: transform 0.25s;
+  }
+
+  .gallery-item:hover { transform: scale(1.02); }
+
+  .gallery-item:first-child {
+    grid-column: span 2;
+    grid-row: span 2;
+  }
+
+  .gallery-item svg { width: 32px; height: 32px; stroke: var(--teal); fill: none; stroke-width: 1.5; }
+
+  .gallery-item.large svg { width: 48px; height: 48px; }
+
+  /* ===== FAQ ===== */
+  #faq { background: var(--bg); }
+
+  .faq-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-top: 3rem;
+  }
+
+  .faq-item {
+    background: white;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    overflow: hidden;
+  }
+
+  .faq-q {
+    width: 100%;
+    background: none;
+    border: none;
+    padding: 20px 24px;
+    text-align: left;
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: var(--navy);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    transition: color 0.2s;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  .faq-q:hover { color: var(--teal); }
+
+  .faq-q svg { width: 18px; height: 18px; stroke: var(--teal); fill: none; stroke-width: 2; flex-shrink: 0; transition: transform 0.25s; }
+
+  .faq-q.open svg { transform: rotate(45deg); }
+
+  .faq-a {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease, padding 0.3s;
+    font-size: 0.88rem;
+    color: var(--muted);
+    line-height: 1.7;
+    padding: 0 24px;
+  }
+
+  .faq-a.open {
+    max-height: 200px;
+    padding: 0 24px 20px;
+  }
+
+  /* ===== CTA FINAL ===== */
+  #cta-final {
+    background: linear-gradient(135deg, #1B2B4B 0%, #2A3F6B 50%, #1F5044 100%);
+    text-align: center;
+  }
+
+  #cta-final .section-label { background: rgba(255,255,255,0.12); color: rgba(255,255,255,0.9); }
+  #cta-final .section-title { color: white; }
+  #cta-final .section-sub { color: rgba(255,255,255,0.6); margin: 0 auto 2.5rem; }
+
+  .cta-actions { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+
+  .btn-cta-white {
+    background: white;
+    color: var(--navy);
+    padding: 16px 32px;
+    border-radius: var(--radius-sm);
+    font-size: 1rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition: transform 0.2s, box-shadow 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .btn-cta-white:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(0,0,0,0.2); }
+
+  .btn-cta-green {
+    background: #25D366;
+    color: white;
+    padding: 16px 32px;
+    border-radius: var(--radius-sm);
+    font-size: 1rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition: transform 0.2s, box-shadow 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .btn-cta-green:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(37,211,102,0.35); }
+
+  /* ===== FOOTER ===== */
+  footer {
+    background: #0E1A30;
+    color: rgba(255,255,255,0.7);
+    padding: 60px 5vw 32px;
+  }
+
+  .footer-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .footer-top {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1fr;
+    gap: 3rem;
+    padding-bottom: 40px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    margin-bottom: 32px;
+  }
+
+  .footer-brand .logo-text { color: white; }
+  .footer-brand .logo-text span { color: rgba(255,255,255,0.4); }
+
+  .footer-desc {
+    font-size: 0.85rem;
+    color: rgba(255,255,255,0.45);
+    line-height: 1.7;
+    margin-top: 1rem;
+  }
+
+  .footer-col h4 {
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.9);
+    margin-bottom: 1rem;
+  }
+
+  .footer-col ul { list-style: none; }
+  .footer-col ul li { margin-bottom: 8px; }
+
+  .footer-col ul li a {
+    font-size: 0.85rem;
+    color: rgba(255,255,255,0.45);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .footer-col ul li a:hover { color: var(--teal-mid); }
+
+  .footer-contact-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin-bottom: 10px;
+    font-size: 0.85rem;
+    color: rgba(255,255,255,0.45);
+  }
+
+  .footer-contact-item svg { width: 16px; height: 16px; stroke: var(--teal-mid); fill: none; stroke-width: 2; flex-shrink: 0; margin-top: 2px; }
+
+  .footer-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .footer-bottom p { font-size: 0.8rem; color: rgba(255,255,255,0.3); }
+
+  .social-links { display: flex; gap: 10px; }
+
+  .social-link {
+    width: 36px; height: 36px;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s;
+    text-decoration: none;
+  }
+
+  .social-link:hover { background: rgba(42,127,111,0.3); }
+  .social-link svg { width: 16px; height: 16px; stroke: rgba(255,255,255,0.6); fill: none; stroke-width: 2; }
+
+  /* ===== WHATSAPP FLOAT ===== */
+  .whatsapp-float {
+    position: fixed;
+    bottom: 28px;
+    right: 28px;
+    z-index: 999;
+    width: 58px; height: 58px;
+    background: #25D366;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 6px 24px rgba(37,211,102,0.45);
+    transition: transform 0.2s, box-shadow 0.2s;
+    text-decoration: none;
+    animation: pulse-wa 2.5s ease-in-out infinite;
+  }
+
+  .whatsapp-float:hover { transform: scale(1.08); box-shadow: 0 10px 32px rgba(37,211,102,0.6); animation: none; }
+
+  .whatsapp-float svg { width: 28px; height: 28px; fill: white; }
+
+  @keyframes pulse-wa {
+    0%, 100% { box-shadow: 0 6px 24px rgba(37,211,102,0.45); }
+    50% { box-shadow: 0 6px 24px rgba(37,211,102,0.45), 0 0 0 12px rgba(37,211,102,0.12); }
+  }
+
+  /* ===== ANIMATIONS ===== */
+  .fade-up {
+    opacity: 0;
+    transform: translateY(32px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .fade-up.visible { opacity: 1; transform: none; }
+
+  .fade-up:nth-child(2) { transition-delay: 0.1s; }
+  .fade-up:nth-child(3) { transition-delay: 0.2s; }
+  .fade-up:nth-child(4) { transition-delay: 0.3s; }
+  .fade-up:nth-child(5) { transition-delay: 0.4s; }
+  .fade-up:nth-child(6) { transition-delay: 0.5s; }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; padding-top: 100px; }
+    .hero-visual { order: -1; }
+    .hero-img-frame { max-width: 340px; margin: 0 auto; }
+    .hero-overlay-card { left: 0; bottom: 16px; }
+    .hero-overlay-rating { right: 0; top: 16px; }
+
+    .about-grid { grid-template-columns: 1fr; }
+    .services-grid { grid-template-columns: 1fr 1fr; }
+    .diff-grid { grid-template-columns: 1fr 1fr; }
+    .process-grid { grid-template-columns: 1fr 1fr; }
+    .process-grid::before { display: none; }
+    .testimonials-grid { grid-template-columns: 1fr; }
+    .gallery-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+    .gallery-item:first-child { grid-column: span 1; grid-row: span 1; }
+    .faq-grid { grid-template-columns: 1fr; }
+    .footer-top { grid-template-columns: 1fr 1fr; }
+
+    nav { display: none; }
+    nav.open { display: flex; flex-direction: column; position: fixed; top: 72px; left: 0; right: 0; background: white; padding: 20px; border-bottom: 1px solid var(--border); z-index: 99; }
+    .menu-toggle { display: flex; }
+  }
+
+  @media (max-width: 600px) {
+    section { padding: 60px 5vw; }
+    .services-grid { grid-template-columns: 1fr; }
+    .diff-grid { grid-template-columns: 1fr; }
+    .about-stats { grid-template-columns: 1fr 1fr; }
+    .footer-top { grid-template-columns: 1fr; }
+    .footer-bottom { flex-direction: column; text-align: center; }
+    .hero-actions { flex-direction: column; }
+    .btn-primary, .btn-whatsapp { justify-content: center; }
+    .cta-actions { flex-direction: column; align-items: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="header-inner">
+    <a href="#" class="logo">
+      <div class="logo-mark">
+        <svg viewBox="0 0 24 24"><path d="M12 4v4M12 16v4M4 12h4M16 12h4M7 7l2.5 2.5M14.5 14.5L17 17M7 17l2.5-2.5M14.5 9.5L17 7"/></svg>
+      </div>
+      <div class="logo-text">
+        Saúde Integral
+        <span>Clínica Médica</span>
+      </div>
+    </a>
+
+    <nav id="nav">
+      <a href="#sobre">Sobre</a>
+      <a href="#servicos">Serviços</a>
+      <a href="#depoimentos">Depoimentos</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contato" class="btn-nav">Agendar consulta</a>
+    </nav>
+
+    <button class="menu-toggle" id="menuToggle" aria-label="Menu">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M3 12h18M3 6h18M3 18h18"/>
+      </svg>
+    </button>
+  </div>
+</header>
+
+<!-- HERO -->
+<section style="padding:0; background: var(--bg);">
+  <div class="hero">
+    <div>
+      <div class="hero-badge">Atendimento humanizado e especializado</div>
+      <h1>Cuidado com a sua saúde com <em>atenção, segurança</em> e carinho</h1>
+      <p class="hero-sub">Conheça nosso trabalho, nossas especialidades e agende seu atendimento com praticidade e total confiança.</p>
+      <div class="hero-actions">
+        <a href="#contato" class="btn-primary">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+          Agendar consulta
+        </a>
+        <a href="https://wa.me/5548999999999" class="btn-whatsapp">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.107.548 4.088 1.508 5.814L.057 23.5l5.807-1.43A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.879 0-3.634-.49-5.153-1.348l-.37-.219-3.839.944.98-3.72-.239-.382A9.96 9.96 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+          Falar no WhatsApp
+        </a>
+      </div>
+      <div class="hero-trust">
+        <div class="trust-item">
+          <div class="trust-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          Atendimento humanizado
+        </div>
+        <div class="trust-item">
+          <div class="trust-icon">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 10-16 0"/></svg>
+          </div>
+          Profissionais qualificados
+        </div>
+        <div class="trust-item">
+          <div class="trust-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          </div>
+          Agendamento rápido
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="hero-img-frame">
+        <div class="hero-img-inner">
+          <div class="hero-doctor-placeholder">
+            <div class="hero-doctor-icon">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 10-16 0"/><path d="M12 13v4M10 15h4"/></svg>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-overlay-card">
+        <p class="label">Pacientes atendidos</p>
+        <p class="value">+5.200</p>
+        <p class="desc">nos últimos 3 anos</p>
+      </div>
+
+      <div class="hero-overlay-rating">
+        <div class="stars">★★★★★</div>
+        <span class="value">4,9</span>
+        <p class="desc">avaliação média</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOBRE -->
+<section id="sobre">
+  <div class="section-inner about-grid">
+    <div class="about-img-frame">
+      <div class="about-img-inner">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 10-16 0"/></svg>
+        <span>Dra. Ana Costa</span>
+      </div>
+      <div class="about-cert">
+        <div class="cert-icon">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg>
+        </div>
+        <div>
+          <div class="cert-name">Dra. Ana Costa</div>
+          <div class="cert-id">CRM/SC 12.345 · Clínica Geral</div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="section-label">Quem somos</div>
+      <h2 class="section-title">Cuidado com excelência e <em style="font-style:italic; color:var(--teal);">humanidade</em></h2>
+      <p style="color:var(--muted); line-height:1.8; margin-bottom:1.5rem;">Somos especializados em oferecer um atendimento acolhedor, ético e personalizado, sempre priorizando o bem-estar, a segurança e a confiança de cada paciente.</p>
+      <p style="color:var(--muted); line-height:1.8;">Com mais de 12 anos de experiência, nossa equipe combina tecnologia de ponta com uma abordagem verdadeiramente humana, porque acreditamos que cuidar de saúde vai além do tratamento.</p>
+
+      <div class="about-stats">
+        <div class="stat-box fade-up">
+          <div class="num">12+</div>
+          <div class="lbl">Anos de experiência</div>
+        </div>
+        <div class="stat-box fade-up">
+          <div class="num">5k+</div>
+          <div class="lbl">Pacientes atendidos</div>
+        </div>
+        <div class="stat-box fade-up">
+          <div class="num">98%</div>
+          <div class="lbl">Satisfação dos pacientes</div>
+        </div>
+        <div class="stat-box fade-up">
+          <div class="num">8</div>
+          <div class="lbl">Especialidades</div>
+        </div>
+      </div>
+
+      <div class="about-philosophy">
+        "Acredito que cada paciente merece ser ouvido, compreendido e tratado com respeito. Minha missão é ser parceira da sua saúde em cada etapa da vida."
+        <div style="margin-top:8px; font-style:normal; font-weight:600; font-size:0.82rem; color:var(--teal);">— Dra. Ana Costa, Fundadora</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVIÇOS -->
+<section id="servicos">
+  <div class="section-inner">
+    <div class="services-header">
+      <div class="section-label">Especialidades</div>
+      <h2 class="section-title">Serviços pensados para <br>o seu bem-estar</h2>
+      <p class="section-sub">Oferecemos uma ampla gama de serviços de saúde com qualidade, segurança e atenção individualizada.</p>
+    </div>
+
+    <div class="services-grid">
+      <div class="service-card fade-up">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 100 20A10 10 0 0012 2z"/><path d="M12 8v4l3 3"/></svg>
+        </div>
+        <h3>Consultas Clínicas</h3>
+        <p>Avaliação completa do seu estado de saúde com acompanhamento personalizado e orientações preventivas.</p>
+        <a href="#" class="service-link">Saiba mais →</a>
+      </div>
+
+      <div class="service-card fade-up">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 9h6M9 15h6M12 6v12"/></svg>
+        </div>
+        <h3>Avaliação Completa</h3>
+        <p>Checkup detalhado com exames laboratoriais, análise clínica e relatório completo da sua saúde.</p>
+        <a href="#" class="service-link">Saiba mais →</a>
+      </div>
+
+      <div class="service-card fade-up">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+        </div>
+        <h3>Acompanhamento Familiar</h3>
+        <p>Cuidado contínuo para toda a família, com histórico integrado e comunicação transparente.</p>
+        <a href="#" class="service-link">Saiba mais →</a>
+      </div>
+
+      <div class="service-card fade-up">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24"><path d="M9 3H5a2 2 0 00-2 2v4m6-6h10a2 2 0 012 2v4M9 3v18m0 0h10a2 2 0 002-2V9M9 21H5a2 2 0 01-2-2V9m0 0h18"/></svg>
+        </div>
+        <h3>Exames e Diagnósticos</h3>
+        <p>Exames solicitados e interpretados com clareza, sempre explicando o que cada resultado significa.</p>
+        <a href="#" class="service-link">Saiba mais →</a>
+      </div>
+
+      <div class="service-card fade-up">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <h3>Medicina Preventiva</h3>
+        <p>Estratégias para preservar sua saúde antes que os problemas se manifestem, com foco na qualidade de vida.</p>
+        <a href="#" class="service-link">Saiba mais →</a>
+      </div>
+
+      <div class="service-card fade-up">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+        </div>
+        <h3>Teleconsulta</h3>
+        <p>Atendimento online seguro e prático para consultas de acompanhamento e orientações rápidas.</p>
+        <a href="#" class="service-link">Saiba mais →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DIFERENCIAIS -->
+<section id="diferenciais">
+  <div class="section-inner">
+    <div class="section-label">Por que nos escolher</div>
+    <h2 class="section-title">O que nos torna <br>diferentes</h2>
+    <p class="section-sub">Combinamos tecnologia, experiência e genuíno cuidado humano para oferecer a melhor experiência em saúde.</p>
+
+    <div class="diff-grid">
+      <div class="diff-card fade-up">
+        <div class="diff-icon">
+          <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+        </div>
+        <h3>Atendimento Humanizado</h3>
+        <p>Cada paciente é tratado como único, com escuta ativa e cuidado genuíno.</p>
+      </div>
+
+      <div class="diff-card fade-up">
+        <div class="diff-icon">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg>
+        </div>
+        <h3>Equipe Qualificada</h3>
+        <p>Profissionais com formação de excelência e atualização constante.</p>
+      </div>
+
+      <div class="diff-card fade-up">
+        <div class="diff-icon">
+          <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+        </div>
+        <h3>Tecnologia Moderna</h3>
+        <p>Equipamentos de última geração para diagnósticos mais precisos.</p>
+      </div>
+
+      <div class="diff-card fade-up">
+        <div class="diff-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        </div>
+        <h3>Ambiente Acolhedor</h3>
+        <p>Espaço projetado para transmitir tranquilidade e conforto ao paciente.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESSO -->
+<section id="processo">
+  <div class="section-inner">
+    <div style="text-align:center; margin-bottom:3rem;">
+      <div class="section-label" style="display:inline-flex;">Como funciona</div>
+      <h2 class="section-title" style="margin-top:0.5rem;">Seu atendimento em <br>4 passos simples</h2>
+      <p class="section-sub" style="margin:0 auto;">Um processo claro, sem complicações, pensado para você se sentir seguro desde o primeiro contato.</p>
+    </div>
+
+    <div class="process-grid">
+      <div class="process-step fade-up">
+        <div class="step-num">1</div>
+        <h3>Você entra em contato</h3>
+        <p>Pelo WhatsApp, telefone ou formulário online — a forma que for mais fácil para você.</p>
+      </div>
+      <div class="process-step fade-up">
+        <div class="step-num">2</div>
+        <h3>Triagem inicial</h3>
+        <p>Nossa equipe entende sua necessidade e agenda o atendimento mais adequado.</p>
+      </div>
+      <div class="process-step fade-up">
+        <div class="step-num">3</div>
+        <h3>Consulta e avaliação</h3>
+        <p>Atendimento com atenção completa, sem pressa, com toda a atenção que você merece.</p>
+      </div>
+      <div class="process-step fade-up">
+        <div class="step-num">4</div>
+        <h3>Acompanhamento ideal</h3>
+        <p>Definimos juntos o plano de cuidados e acompanhamos sua evolução de perto.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DEPOIMENTOS -->
+<section id="depoimentos">
+  <div class="section-inner">
+    <div class="section-label">Depoimentos</div>
+    <h2 class="section-title">O que nossos pacientes <br>dizem sobre nós</h2>
+    <p class="section-sub">Mais de 5.000 pacientes já confiaram no nosso cuidado. Veja o que eles têm a dizer.</p>
+
+    <div class="testimonials-grid">
+      <div class="testimonial-card fade-up">
+        <div class="stars-row">★★★★★</div>
+        <p class="testimonial-text">Fui muito bem atendida desde o primeiro contato. Ambiente acolhedor, equipe atenciosa e profissional excepcional. Me senti segura em todo momento.</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">MC</div>
+          <div>
+            <div class="author-name">Maria C.</div>
+            <div class="author-role">Paciente há 3 anos</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card fade-up">
+        <div class="stars-row">★★★★★</div>
+        <p class="testimonial-text">Ótima experiência em todos os sentidos. Atendimento claro, humanizado e muito seguro. A Dra. Ana explicou tudo com paciência e cuidado.</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">RO</div>
+          <div>
+            <div class="author-name">Roberto O.</div>
+            <div class="author-role">Paciente há 1 ano</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card fade-up">
+        <div class="stars-row">★★★★★</div>
+        <p class="testimonial-text">Depois de muito tempo sem me cuidar, encontrei aqui um lugar onde me sinto acolhida. O acompanhamento é personalizado e faz toda a diferença.</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">JS</div>
+          <div>
+            <div class="author-name">Juliana S.</div>
+            <div class="author-role">Paciente há 2 anos</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALERIA -->
+<section id="estrutura">
+  <div class="section-inner">
+    <div class="section-label">Nossa estrutura</div>
+    <h2 class="section-title">Um ambiente pensado <br>para você</h2>
+    <p class="section-sub">Espaço organizado, limpo e acolhedor, onde cada detalhe foi pensado para o seu conforto.</p>
+
+    <div class="gallery-grid">
+      <div class="gallery-item large" style="background: linear-gradient(135deg, #D9EDE9, #B5D8D0);">
+        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+        <span>Recepção principal</span>
+      </div>
+      <div class="gallery-item" style="background: linear-gradient(135deg, #EBF1FB, #C8DCEF);">
+        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+        <span>Consultório 1</span>
+      </div>
+      <div class="gallery-item" style="background: linear-gradient(135deg, #FFF0E6, #FAD8BE);">
+        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+        <span>Sala de exames</span>
+      </div>
+      <div class="gallery-item" style="background: linear-gradient(135deg, #EAF3DE, #C8DFA8);">
+        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+        <span>Sala de espera</span>
+      </div>
+      <div class="gallery-item" style="background: linear-gradient(135deg, #F0EBF5, #D5C8E8);">
+        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+        <span>Consultório 2</span>
+      </div>
+    </div>
+    <p style="text-align:center; margin-top:1.5rem; color:var(--muted); font-size:0.85rem;">* Substitua as imagens por fotos reais da clínica para maior impacto.</p>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="section-inner">
+    <div style="text-align:center; margin-bottom:0;">
+      <div class="section-label" style="display:inline-flex;">Dúvidas frequentes</div>
+      <h2 class="section-title" style="margin-top:0.5rem;">Perguntas frequentes</h2>
+      <p class="section-sub" style="margin: 0 auto 3rem;">Respondemos as principais dúvidas para que você se sinta seguro antes de vir nos visitar.</p>
+    </div>
+
+    <div class="faq-grid">
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          Como faço para agendar uma consulta?
+          <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+        </button>
+        <div class="faq-a">
+          Você pode agendar pelo nosso WhatsApp, telefone ou preenchendo o formulário de contato nesta página. Nossa equipe retorna em até 2 horas úteis.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          Vocês atendem convênio?
+          <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+        </button>
+        <div class="faq-a">
+          Atendemos os principais convênios da região. Entre em contato para verificar se o seu plano está incluído. Também oferecemos atendimento particular.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          Qual o horário de atendimento?
+          <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+        </button>
+        <div class="faq-a">
+          Atendemos de segunda a sexta, das 8h às 19h, e aos sábados das 8h às 13h. Para urgências, entre em contato pelo WhatsApp.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          O atendimento é presencial ou online?
+          <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+        </button>
+        <div class="faq-a">
+          Oferecemos as duas modalidades. Consultas presenciais em nossa clínica e teleconsultas pelo computador ou smartphone, com a mesma qualidade e atenção.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          Quais documentos preciso levar?
+          <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+        </button>
+        <div class="faq-a">
+          Documento de identidade, cartão do convênio (se aplicável) e exames anteriores relacionados ao seu atendimento. Na dúvida, entre em contato.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          Qual o endereço da clínica?
+          <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+        </button>
+        <div class="faq-a">
+          Estamos localizados na Rua das Flores, 1.240, Centro — Florianópolis/SC. Temos estacionamento próprio e fácil acesso por transporte público.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section id="cta-final" id="contato">
+  <div class="section-inner" style="text-align:center;">
+    <div class="section-label" style="display:inline-flex;">Comece hoje</div>
+    <h2 class="section-title" style="color:white; margin-top:0.5rem;">Cuide da sua saúde com <br>quem realmente se importa</h2>
+    <p class="section-sub" style="margin: 0 auto 2.5rem; color:rgba(255,255,255,0.6);">Agende sua consulta agora e dê o primeiro passo para uma vida mais saudável, com profissionais que tratam você com toda atenção e cuidado que você merece.</p>
+    <div class="cta-actions">
+      <a href="#" class="btn-cta-white">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+        Agendar agora
+      </a>
+      <a href="https://wa.me/5548999999999" class="btn-cta-green">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.107.548 4.088 1.508 5.814L.057 23.5l5.807-1.43A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.879 0-3.634-.49-5.153-1.348l-.37-.219-3.839.944.98-3.72-.239-.382A9.96 9.96 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+        Chamar no WhatsApp
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="logo" style="text-decoration:none;">
+          <div class="logo-mark">
+            <svg viewBox="0 0 24 24" fill="white"><path d="M12 4v4M12 16v4M4 12h4M16 12h4M7 7l2.5 2.5M14.5 14.5L17 17M7 17l2.5-2.5M14.5 9.5L17 7"/></svg>
+          </div>
+          <div class="logo-text footer-brand">
+            Saúde Integral
+            <span>Clínica Médica</span>
+          </div>
+        </div>
+        <p class="footer-desc">Uma clínica que une tecnologia, experiência e cuidado genuíno para cuidar da sua saúde com excelência e humanidade.</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Navegação</h4>
+        <ul>
+          <li><a href="#sobre">Sobre</a></li>
+          <li><a href="#servicos">Serviços</a></li>
+          <li><a href="#diferenciais">Diferenciais</a></li>
+          <li><a href="#depoimentos">Depoimentos</a></li>
+          <li><a href="#faq">Perguntas frequentes</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Serviços</h4>
+        <ul>
+          <li><a href="#">Consultas clínicas</a></li>
+          <li><a href="#">Avaliação completa</a></li>
+          <li><a href="#">Exames</a></li>
+          <li><a href="#">Medicina preventiva</a></li>
+          <li><a href="#">Teleconsulta</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Contato</h4>
+        <div class="footer-contact-item">
+          <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 014.88 8.5a19.79 19.79 0 01-3.07-8.63A2 2 0 013.99 2H7a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+          (48) 9999-9999
+        </div>
+        <div class="footer-contact-item">
+          <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          contato@saudeintegral.com.br
+        </div>
+        <div class="footer-contact-item">
+          <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          Rua das Flores, 1.240<br>Centro — Florianópolis/SC
+        </div>
+        <div class="footer-contact-item">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          Seg–Sex: 8h às 19h<br>Sáb: 8h às 13h
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2025 Saúde Integral Clínica Médica · Todos os direitos reservados · CRM/SC 12.345</p>
+      <div class="social-links">
+        <a href="#" class="social-link" aria-label="Instagram">
+          <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="rgba(255,255,255,0.6)" stroke="none"/></svg>
+        </a>
+        <a href="#" class="social-link" aria-label="Facebook">
+          <svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+        </a>
+        <a href="https://wa.me/5548999999999" class="social-link" aria-label="WhatsApp">
+          <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z" fill="rgba(255,255,255,0.6)" stroke="none"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.107.548 4.088 1.508 5.814L.057 23.5l5.807-1.43A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.879 0-3.634-.49-5.153-1.348l-.37-.219-3.839.944.98-3.72-.239-.382A9.96 9.96 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z" fill="rgba(255,255,255,0.6)" stroke="none"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- WHATSAPP FLOAT -->
+<a href="https://wa.me/5548999999999" class="whatsapp-float" aria-label="Falar no WhatsApp" target="_blank">
+  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.107.548 4.088 1.508 5.814L.057 23.5l5.807-1.43A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.879 0-3.634-.49-5.153-1.348l-.37-.219-3.839.944.98-3.72-.239-.382A9.96 9.96 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+</a>
+
+<script>
+  // Menu toggle
+  document.getElementById('menuToggle').addEventListener('click', function() {
+    document.getElementById('nav').classList.toggle('open');
+  });
+
+  // FAQ toggle
+  function toggleFaq(btn) {
+    const answer = btn.nextElementSibling;
+    const isOpen = btn.classList.contains('open');
+    document.querySelectorAll('.faq-q.open').forEach(b => {
+      b.classList.remove('open');
+      b.nextElementSibling.classList.remove('open');
+    });
+    if (!isOpen) {
+      btn.classList.add('open');
+      answer.classList.add('open');
+    }
+  }
+
+  // Scroll animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  // Header scroll effect
+  window.addEventListener('scroll', () => {
+    document.querySelector('header').style.boxShadow = 
+      window.scrollY > 40 ? '0 2px 24px rgba(27,43,75,0.1)' : 'none';
+  });
+</script>
+</body>
+</html>
